@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Table Booking</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .green {
+            color: green;
+            font-weight: bold;
+        }
+
+        .red {
+            color: red;
+            font-weight: bold;
+        }
+
+        ul {
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🍽 Hotel Table Booking System</h2>
+
+    <input type="text" id="name" placeholder="Enter customer name">
+    <button onclick="addCustomer()">Add Customer</button>
+    <button onclick="serveCustomer()">Serve Customer</button>
+    <button onclick="freeTable()">Free Table</button>
+
+    <h3 id="status"></h3>
+
+    <h3>Queue:</h3>
+    <ul id="queueList"></ul>
+
+    <script>
+        let totalTables = 5;
+        let availableTables = 5;
+        let queue = [];
+
+        function updateStatus() {
+            let status = document.getElementById("status");
+            if (availableTables > 0) {
+                status.innerHTML = "Tables Available: " + availableTables;
+                status.className = "green";
+            } else {
+                status.innerHTML = "No Tables Available!";
+                status.className = "red";
+            }
+        }
+
+        function updateQueue() {
+            let list = document.getElementById("queueList");
+            list.innerHTML = "";
+            queue.forEach((cust) => {
+                let li = document.createElement("li");
+                li.textContent = cust;
+                list.appendChild(li);
+            });
+        }
+
+        function addCustomer() {
+            let name = document.getElementById("name").value;
+            if (name === "") return;
+            queue.push(name);
+            document.getElementById("name").value = "";
+            updateQueue();
+        }
+
+        function serveCustomer() {
+            if (queue.length > 0) {
+                if (availableTables > 0) {
+                    let customer = queue.shift();
+                    availableTables--;
+                    alert(customer + " got a table!");
+                } else {
+                    alert("No tables. Please wait...");
+                }
+            } else {
+                alert("No customers in queue.");
+            }
+            updateStatus();
+            updateQueue();
+        }
+
+        function freeTable() {
+            if (availableTables < totalTables) {
+                availableTables++;
+                alert("Table is now free");
+            }
+            updateStatus();
+        }
+
+        updateStatus();
+    </script>
+
+</body>
+</html>
